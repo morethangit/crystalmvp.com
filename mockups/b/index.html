@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Mockup B · Cinematic | Crystal Miller – Magical Vacation Planner</title>
+  <meta name="theme-color" content="#0F0F0F" />
+  <link rel="preconnect" href="https://res.cloudinary.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/dqft1ijrq/image/upload/f_auto,q_auto/hero-logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://res.cloudinary.com/dqft1ijrq/image/upload/f_auto,q_auto/apple-touch-icon.png">
+  <script src="/photos.js"></script>
+  <style>
+    /* ═══ Mockup B · "Cinematic" ═══════════════════════════
+       Full-bleed photography, story-style hero, glass panels,
+       swipeable rails. Same tokens, more drama.
+    ═══════════════════════════════════════════════════════ */
+    :root {
+      --red: #C8102E; --red-dark: #9B0C22; --red-soft: #F5D5DB;
+      --black: #0F0F0F; --ink: #161415; --charcoal: #2B2B2B; --muted: #6B6266;
+      --white: #FFFFFF; --off-white: #FDF7F7;
+      --line: rgba(15,15,15,.1);
+      --serif: 'Playfair Display', Georgia, serif;
+      --display: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Jost', system-ui, sans-serif;
+      --ease: cubic-bezier(.2,.8,.2,1);
+      --gutter: clamp(20px, 5vw, 64px);
+      --max: 1320px;
+      --radius: 26px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { font-family: var(--sans); color: var(--charcoal); background: var(--off-white); overflow-x: hidden; line-height: 1.6; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 6px; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+    .mock-flag { position: fixed; z-index: 2000; left: 14px; bottom: 14px; background: var(--red); color: #fff; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: 8px 14px; border-radius: 99px; text-decoration: none; opacity: .92; white-space: nowrap; }
+
+    .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--red); display: inline-flex; align-items: center; gap: 10px; }
+    .eyebrow::before { content: '✦'; font-size: 10px; }
+    .h2 { font-family: var(--serif); font-weight: 700; color: var(--black); font-size: clamp(34px, 5vw, 64px); line-height: 1.04; margin-top: 16px; letter-spacing: -.01em; }
+    .h2 em { font-style: italic; font-weight: 400; color: var(--red); }
+    .on-dark .h2 { color: #fff; }
+    .body { font-size: 16.5px; color: var(--muted); line-height: 1.8; }
+    .lede { font-family: var(--display); font-size: clamp(19px, 1.8vw, 24px); line-height: 1.5; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 17px 30px; border-radius: 99px; font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: transform .3s var(--ease), background .3s, color .3s, box-shadow .3s; }
+    .btn-red { background: var(--red); color: #fff; box-shadow: 0 14px 34px -12px rgba(200,16,46,.75); }
+    .btn-red:hover { background: var(--red-dark); transform: translateY(-2px); }
+    .btn-glass { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.35); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .btn-glass:hover { background: #fff; color: var(--black); }
+    .btn-dark { background: var(--black); color: #fff; }
+    .btn-dark:hover { background: var(--red); }
+
+    /* ─── NAV ─── */
+    .nav { position: fixed; z-index: 1000; top: 14px; left: 50%; transform: translateX(-50%); width: min(var(--max), calc(100% - 28px)); height: 64px; padding: 0 10px 0 16px; display: flex; align-items: center; justify-content: space-between; border-radius: 99px; color: #fff; transition: background .4s, color .4s, box-shadow .4s, border-color .4s; border: 1px solid rgba(255,255,255,.18); background: rgba(15,15,15,.22); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); }
+    .nav.solid { background: rgba(255,255,255,.9); color: var(--black); border-color: var(--line); box-shadow: 0 10px 40px -20px rgba(0,0,0,.35); }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo img { width: 38px; height: 38px; border-radius: 50%; background: #fff; }
+    .logo-name { font-family: var(--serif); font-weight: 700; font-size: 16px; line-height: 1.1; display: block; }
+    .logo-sub { font-size: 9px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--red-soft); display: block; transition: color .4s; }
+    .nav.solid .logo-sub { color: var(--red); }
+    .nav ul { display: flex; gap: 4px; list-style: none; align-items: center; }
+    .nav ul a:not(.btn) { text-decoration: none; font-size: 12.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; padding: 10px 14px; border-radius: 99px; transition: background .3s; }
+    .nav ul a:not(.btn):hover { background: rgba(255,255,255,.16); }
+    .nav.solid ul a:not(.btn):hover { background: var(--off-white); color: var(--red); }
+    .nav .btn { padding: 13px 20px; margin-left: 6px; }
+    .burger { display: none; width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--red); color: #fff; cursor: pointer; align-items: center; justify-content: center; }
+    .burger svg line { transition: transform .4s var(--ease), opacity .3s; transform-origin: center; }
+    body.menu-open .burger .l1 { transform: translateY(5px) rotate(45deg); }
+    body.menu-open .burger .l2 { opacity: 0; }
+    body.menu-open .burger .l3 { transform: translateY(-5px) rotate(-45deg); }
+    .sheet { position: fixed; z-index: 999; left: 14px; right: 14px; top: 86px; background: rgba(15,15,15,.94); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 28px; padding: 18px; color: #fff; transform: translateY(-12px) scale(.98); opacity: 0; pointer-events: none; transition: opacity .35s, transform .45s var(--ease); max-height: calc(100svh - 110px); overflow: auto; }
+    body.menu-open .sheet { opacity: 1; transform: none; pointer-events: auto; }
+    .sheet a.item { display: flex; justify-content: space-between; align-items: center; padding: 16px 14px; font-family: var(--serif); font-size: 24px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .sheet a.item span { font: 500 11px var(--sans); letter-spacing: .18em; color: var(--red-soft); }
+    .sheet .sheet-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+
+    /* ─── HERO ─── */
+    .hero { position: relative; height: 100svh; min-height: 620px; color: #fff; overflow: hidden; background: var(--black); }
+    .hero .bg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transform: scale(1.12); transition: opacity 1.6s ease; will-change: transform, opacity; }
+    .hero .bg.on { opacity: 1; animation: kb 9s linear forwards; }
+    @keyframes kb { from { transform: scale(1.12) translate3d(0,0,0); } to { transform: scale(1) translate3d(-1.5%, -1%, 0); } }
+    .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.08) 35%, rgba(0,0,0,.2) 60%, rgba(0,0,0,.78) 100%); }
+    .hero-inner { position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--gutter) clamp(170px, 24vh, 240px); max-width: var(--max); margin: 0 auto; }
+    .hero .eyebrow { color: #fff; opacity: .9; }
+    .hero h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(48px, 8.6vw, 136px); line-height: .96; letter-spacing: -.02em; margin: 18px 0 22px; text-shadow: 0 10px 60px rgba(0,0,0,.35); }
+    .hero h1 em { font-style: italic; font-weight: 400; color: var(--red-soft); }
+    .hero h1 .w { display: inline-block; opacity: 0; transform: translateY(40px); filter: blur(8px); animation: in 1.2s var(--ease) forwards; }
+    @keyframes in { to { opacity: 1; transform: none; filter: none; } }
+    .hero-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap; }
+    .hero p { max-width: 520px; font-family: var(--display); font-size: clamp(19px, 1.8vw, 24px); line-height: 1.45; opacity: .92; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .stories { position: absolute; z-index: 3; left: 0; right: 0; bottom: 64px; }
+    .stories .wrap { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; padding-bottom: 28px; }
+    .story { background: none; border: 0; color: #fff; text-align: left; cursor: pointer; font: 500 11px var(--sans); letter-spacing: .16em; text-transform: uppercase; opacity: .55; transition: opacity .3s; padding-top: 14px; position: relative; }
+    .story::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: rgba(255,255,255,.3); border-radius: 2px; }
+    .story i { position: absolute; top: 0; left: 0; height: 2px; width: 0; background: #fff; border-radius: 2px; }
+    .story.on, .story:hover { opacity: 1; }
+    .story.done i { width: 100%; }
+    .scroll-cue { position: absolute; z-index: 3; right: var(--gutter); top: 50%; transform: translateY(-50%) rotate(90deg); transform-origin: right center; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: rgba(255,255,255,.7); display: flex; gap: 12px; align-items: center; }
+    .scroll-cue::after { content: ''; width: 60px; height: 1px; background: rgba(255,255,255,.5); }
+
+    /* Promise strip */
+    .promise { position: relative; z-index: 5; margin-top: -60px; }
+    .promise .wrap { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 0; background: #fff; border-radius: var(--radius); box-shadow: 0 30px 80px -40px rgba(0,0,0,.4); overflow: hidden; padding: 0; max-width: calc(var(--max) - 2 * var(--gutter)); }
+    .promise .cell { padding: 28px 30px; border-left: 1px solid var(--line); }
+    .promise .cell:first-child { border: 0; background: var(--red); color: #fff; display: flex; flex-direction: column; justify-content: center; }
+    .promise .cell:first-child strong { font-family: var(--serif); font-size: 24px; line-height: 1.15; }
+    .promise .cell:first-child span { font-size: 13.5px; opacity: .85; margin-top: 4px; }
+    .promise .num { font-family: var(--serif); font-weight: 700; font-size: clamp(30px, 3.2vw, 44px); line-height: 1; color: var(--black); }
+    .promise .num em { color: var(--red); font-style: normal; }
+    .promise .lbl { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+
+    section { padding: clamp(84px, 11vw, 150px) 0; scroll-margin-top: 80px; }
+
+    /* About — card stack */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 8vw, 120px); align-items: center; }
+    .stack { position: relative; aspect-ratio: 4 / 4.6; max-width: 520px; width: 100%; margin: 0 auto; touch-action: pan-y; }
+    .stack .card { position: absolute; inset: 6% 8%; border-radius: 22px; overflow: hidden; background: #eee; box-shadow: 0 30px 60px -30px rgba(0,0,0,.5); border: 8px solid #fff; transition: transform .8s var(--ease), opacity .6s, z-index 0s .3s; cursor: pointer; }
+    .stack .card img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+    .stack .card[data-pos="0"] { transform: rotate(-2deg); z-index: 5; }
+    .stack .card[data-pos="1"] { transform: translate(7%, 3%) rotate(5deg) scale(.96); z-index: 4; }
+    .stack .card[data-pos="2"] { transform: translate(-8%, 4%) rotate(-8deg) scale(.92); z-index: 3; }
+    .stack .card[data-pos="3"] { transform: translate(3%, 6%) rotate(10deg) scale(.88); z-index: 2; opacity: .9; }
+    .stack .card[data-pos="4"] { transform: translate(0, 8%) rotate(0) scale(.84); z-index: 1; opacity: 0; }
+    .stack .card.fly { transform: translate(-130%, -6%) rotate(-24deg) !important; opacity: 0 !important; transition: transform .55s var(--ease), opacity .55s; }
+    .stack-hint { text-align: center; margin-top: 18px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+    .stack .badge { position: absolute; z-index: 10; right: 0; bottom: 8%; background: var(--red); border-radius: 16px; padding: 14px 18px; box-shadow: 0 20px 40px -16px rgba(200,16,46,.7); transform: rotate(3deg); }
+    .stack .badge img { width: 110px; }
+    .about-text .body { margin-top: 18px; }
+    .callout { margin-top: 30px; display: flex; gap: 16px; align-items: center; padding: 20px 22px; background: #fff; border-radius: 18px; border: 1px solid var(--line); }
+    .callout .ic { flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--red-soft); color: var(--red); display: grid; place-items: center; }
+    .callout p { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--black); line-height: 1.3; }
+
+    /* Services — photo bento */
+    #services { background: var(--ink); color: #fff; }
+    #services .body { color: rgba(255,255,255,.6); }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap; margin-bottom: clamp(40px, 5vw, 64px); }
+    .sec-head .body { max-width: 380px; }
+    .bento { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 290px; gap: 16px; }
+    .tile { position: relative; border-radius: var(--radius); overflow: hidden; isolation: isolate; text-decoration: none; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: 26px; background: #222; }
+    .tile:first-child { grid-row: span 2; }
+    .tile:nth-child(4), .tile:nth-child(6) { grid-column: span 2; }
+    .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1.2s var(--ease); }
+    .tile::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.82) 100%); transition: background .5s; }
+    .tile:hover img { transform: scale(1.06); }
+    .tile:hover::before { background: linear-gradient(180deg, rgba(155,12,34,.15) 0%, rgba(15,15,15,.9) 100%); }
+    .tile .tag { position: absolute; top: 22px; left: 22px; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; padding: 7px 12px; border-radius: 99px; background: rgba(255,255,255,.16); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .tile h3 { font-family: var(--serif); font-size: clamp(24px, 2.2vw, 32px); font-weight: 600; line-height: 1.1; }
+    .tile p { font-size: 14.5px; line-height: 1.65; color: rgba(255,255,255,.82); max-height: 0; opacity: 0; overflow: hidden; transition: max-height .6s var(--ease), opacity .5s, margin .5s; }
+    .tile:hover p, .tile:focus-visible p { max-height: 140px; opacity: 1; margin-top: 10px; }
+    .tile .go { position: absolute; top: 18px; right: 18px; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--red); display: grid; place-items: center; transform: scale(.6) rotate(-45deg); opacity: 0; transition: transform .5s var(--ease), opacity .3s; }
+    .tile:hover .go { transform: scale(1) rotate(-45deg); opacity: 1; }
+
+    /* Process — progress line */
+    .proc-head { text-align: center; max-width: 640px; margin: 0 auto clamp(48px, 6vw, 80px); }
+    .proc-head .body { margin-top: 18px; }
+    .timeline { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+    .timeline .track { position: absolute; left: 0; right: 0; top: 27px; height: 2px; background: var(--line); }
+    .timeline .track i { display: block; height: 100%; width: 0; background: var(--red); transition: width .2s linear; }
+    .tl { position: relative; }
+    .tl .dot { width: 56px; height: 56px; border-radius: 50%; background: var(--off-white); border: 2px solid var(--line); display: grid; place-items: center; font-family: var(--serif); font-size: 18px; color: var(--muted); transition: background .5s, border-color .5s, color .5s, transform .5s var(--ease); position: relative; z-index: 1; }
+    .tl.lit .dot { background: var(--red); border-color: var(--red); color: #fff; transform: scale(1.08); box-shadow: 0 10px 30px -10px rgba(200,16,46,.7); }
+    .tl h3 { font-family: var(--serif); font-size: 24px; color: var(--black); margin: 24px 0 10px; }
+    .tl p { font-size: 15px; color: var(--muted); line-height: 1.75; }
+
+    /* Destinations — rail */
+    #destinations { background: #fff; padding-bottom: clamp(70px, 8vw, 110px); }
+    .rail-ctrl { display: flex; gap: 10px; }
+    .rail-ctrl button { width: 54px; height: 54px; border-radius: 50%; border: 1px solid var(--line); background: #fff; cursor: pointer; display: grid; place-items: center; color: var(--black); transition: background .3s, color .3s, border-color .3s; }
+    .rail-ctrl button:hover { background: var(--red); color: #fff; border-color: var(--red); }
+    .rail { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); scroll-padding: 0 max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); -webkit-overflow-scrolling: touch; }
+    .rail::-webkit-scrollbar { display: none; }
+    .slot { flex: 0 0 clamp(270px, 30vw, 420px); aspect-ratio: 3 / 4.1; border-radius: var(--radius); overflow: hidden; position: relative; scroll-snap-align: start; color: #fff; isolation: isolate; }
+    .slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1.2s var(--ease); }
+    .slot:hover img { transform: scale(1.05); }
+    .slot::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,.75)); }
+    .slot .cap { position: absolute; left: 24px; right: 24px; bottom: 24px; }
+    .slot .idx { position: absolute; top: 20px; left: 24px; font-family: var(--serif); font-style: italic; font-size: 18px; }
+    .slot h3 { font-family: var(--serif); font-size: 28px; font-weight: 600; line-height: 1.1; }
+    .slot span { display: block; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opacity: .85; margin-top: 6px; }
+    .rail-bar { margin-top: 30px; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
+    .rail-bar i { display: block; height: 100%; width: 20%; background: var(--red); transition: transform .2s; }
+
+    /* Testimonials */
+    #testimonials { background: var(--red); color: #fff; position: relative; overflow: hidden; }
+    #testimonials::before { content: '“'; position: absolute; right: -2vw; top: -14vw; font-family: var(--serif); font-size: 46vw; line-height: 1; color: rgba(255,255,255,.07); pointer-events: none; }
+    #testimonials .eyebrow { color: #fff; }
+    #testimonials .h2 { color: #fff; }
+    #testimonials .h2 em { color: var(--red-soft); }
+    .t-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: clamp(40px, 5vw, 64px); }
+    .t-card { background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.18); border-radius: var(--radius); padding: 32px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; flex-direction: column; }
+    .t-card .stars { letter-spacing: 3px; font-size: 14px; color: #FFD9DF; }
+    .t-card blockquote { font-family: var(--display); font-size: 19px; line-height: 1.6; margin: 16px 0 24px; flex: 1; }
+    .t-card .t-more { background: none; border: 0; color: #fff; font: 600 11px var(--sans); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; padding: 0; margin: -12px 0 22px; align-self: flex-start; }
+    .t-card.clamp blockquote { display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
+    .t-card footer { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; opacity: .82; border-top: 1px solid rgba(255,255,255,.18); padding-top: 18px; }
+
+    /* Quote */
+    #quote { position: relative; color: #fff; overflow: hidden; background: var(--black); }
+    #quote .bgimg { position: absolute; inset: -40px; background-size: cover; background-position: center; filter: blur(30px) brightness(.45) saturate(1.2); transform: scale(1.1); }
+    #quote .wrap { position: relative; display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(40px, 7vw, 110px); align-items: center; }
+    #quote .h2 { color: #fff; }
+    #quote .h2 em { color: var(--red-soft); }
+    #quote .body { color: rgba(255,255,255,.75); margin-top: 20px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+    .chips span { display: inline-flex; gap: 8px; align-items: center; padding: 11px 16px; border-radius: 99px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); font-size: 13.5px; }
+    .chips svg { color: var(--red-soft); }
+    .glass { background: rgba(255,255,255,.96); color: var(--charcoal); border-radius: 30px; padding: clamp(26px, 4vw, 46px); box-shadow: 0 40px 100px -40px rgba(0,0,0,.7); }
+    .glass h3 { font-family: var(--serif); font-size: 28px; color: var(--black); }
+    .glass h3 em { color: var(--red); }
+    .glass > p { font-size: 14px; color: var(--muted); margin: 4px 0 26px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .fl { position: relative; margin-bottom: 14px; }
+    .fl input, .fl select, .fl textarea { width: 100%; font: 400 16px var(--sans); color: var(--black); background: var(--off-white); border: 1.5px solid transparent; border-radius: 14px; padding: 24px 16px 10px; transition: border-color .3s, background .3s, box-shadow .3s; appearance: none; -webkit-appearance: none; }
+    .fl textarea { min-height: 110px; resize: vertical; }
+    .fl select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23C8102E' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 38px; }
+    .fl label { position: absolute; left: 17px; top: 17px; font-size: 15px; color: var(--muted); pointer-events: none; transition: transform .25s var(--ease), font-size .25s, color .25s, top .25s; }
+    .fl input:focus, .fl select:focus, .fl textarea:focus { outline: none; border-color: var(--red); background: #fff; box-shadow: 0 0 0 4px rgba(200,16,46,.1); }
+    .fl input:focus + label, .fl input:not(:placeholder-shown) + label, .fl textarea:focus + label, .fl textarea:not(:placeholder-shown) + label, .fl.fixed label { top: 8px; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--red); font-weight: 600; }
+    .glass .btn { width: 100%; padding: 20px; margin-top: 4px; }
+    .note { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 14px; }
+
+    /* Footer */
+    .foot { background: var(--black); color: rgba(255,255,255,.62); padding: 80px 0 calc(36px + env(safe-area-inset-bottom)); }
+    .foot-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; }
+    .foot h4 { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #fff; margin-bottom: 18px; font-weight: 600; }
+    .foot ul { list-style: none; }
+    .foot li { margin-bottom: 10px; }
+    .foot a { text-decoration: none; font-size: 14.5px; transition: color .3s; }
+    .foot a:hover { color: #fff; }
+    .foot .logo-name { color: #fff; }
+    .foot .logo-sub { color: var(--red); }
+    .foot-brand p { font-size: 14.5px; margin-top: 16px; max-width: 320px; }
+    .foot-bottom { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 12.5px; margin-top: 56px; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.1); }
+    .foot-bottom span { color: var(--red-soft); }
+    .socials { display: flex; gap: 10px; }
+    .socials a { width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,.08); display: grid; place-items: center; }
+    .socials a:hover { background: var(--red); color: #fff; }
+
+    .rv { opacity: 0; transform: translateY(36px) scale(.985); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+    .rv.in { opacity: 1; transform: none; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1080px) {
+      .nav ul li:nth-last-child(n+3) { display: none; }
+      .burger { display: flex; }
+      .nav ul { gap: 8px; }
+      .promise .wrap { grid-template-columns: 1fr 1fr 1fr; }
+      .promise .cell:first-child { grid-column: 1 / -1; flex-direction: row; gap: 14px; align-items: baseline; flex-wrap: wrap; padding: 20px 26px; }
+      .promise .cell:nth-child(2) { border-left: 0; }
+      .bento { grid-template-columns: 1fr 1fr; }
+      .tile:nth-child(4), .tile:nth-child(6) { grid-column: auto; }
+      .tile p { max-height: 140px; opacity: 1; margin-top: 10px; }
+      .tile .go { opacity: 1; transform: scale(.85) rotate(-45deg); }
+      .t-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      .nav { height: 60px; top: 10px; width: calc(100% - 20px); }
+      .nav .btn { display: none; }
+      .sheet { top: 80px; left: 10px; right: 10px; }
+      .scroll-cue { display: none; }
+      .hero-inner { padding-bottom: 120px; }
+      .stories { bottom: 44px; }
+      .stories .wrap { gap: 6px; }
+      .story { font-size: 0; padding-top: 0; height: 14px; }
+      .about-grid, #quote .wrap { grid-template-columns: 1fr; }
+      .timeline { grid-template-columns: 1fr; gap: 0; padding-left: 0; }
+      .timeline .track { left: 27px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
+      .timeline .track i { width: 100% !important; height: var(--p, 0%); }
+      .tl { display: grid; grid-template-columns: 56px 1fr; gap: 20px; padding-bottom: 36px; }
+      .tl h3 { margin-top: 12px; }
+      .proc-head { text-align: left; }
+      .foot-grid { grid-template-columns: 1fr 1fr; }
+      .foot-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 600px) {
+      .logo-sub { display: none; }
+      .hero h1 { font-size: clamp(46px, 14vw, 66px); }
+      .hero-actions { width: 100%; flex-direction: column; gap: 10px; }
+      .hero-actions .btn { width: 100%; padding: 16px 14px; white-space: nowrap; }
+      .hero::after { background: linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,.15) 30%, rgba(0,0,0,.55) 58%, rgba(0,0,0,.88) 100%); }
+      .hero p { font-size: 18px; }
+      .promise { margin-top: -40px; }
+      .promise .wrap { margin: 0 14px; grid-template-columns: 1fr 1fr 1fr; border-radius: 22px; }
+      .promise .cell { padding: 18px 14px; }
+      .promise .cell:first-child { padding: 18px 20px; }
+      .promise .cell:first-child strong { font-size: 20px; }
+      .promise .lbl { font-size: 9.5px; letter-spacing: .1em; }
+      .bento { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); scrollbar-width: none; }
+      .bento::-webkit-scrollbar { display: none; }
+      .tile { flex: 0 0 80%; height: 440px; scroll-snap-align: center; }
+      .tile:first-child { grid-row: auto; }
+      .slot { flex-basis: 78vw; }
+      .rail-ctrl { display: none; }
+      .row { grid-template-columns: 1fr; gap: 0; }
+      .t-card { padding: 26px; }
+      .foot-grid { grid-template-columns: 1fr; gap: 28px; }
+      .mock-flag { bottom: calc(10px + env(safe-area-inset-bottom)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <a class="mock-flag" href="/mockups/">Mockup B · Cinematic ↗</a>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="logo" aria-label="Crystal Miller home">
+      <img data-photo="branding.mvpLogoCircle" alt="" width="38" height="38">
+      <span><span class="logo-name">Crystal Miller</span><span class="logo-sub">Magical Vacation Planner</span></span>
+    </a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="/connect.html">Connect</a></li>
+      <li><a href="/forms.html">Forms</a></li>
+      <li><a href="#quote" class="btn btn-red">Free Quote</a></li>
+      <li><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line class="l1" x1="3" y1="5" x2="17" y2="5"/><line class="l2" x1="3" y1="10" x2="17" y2="10"/><line class="l3" x1="3" y1="15" x2="17" y2="15"/></svg></button></li>
+    </ul>
+  </header>
+  <nav class="sheet" id="sheet" aria-label="Mobile">
+    <a class="item" href="#about">About Crystal <span>01</span></a>
+    <a class="item" href="#services">Services <span>02</span></a>
+    <a class="item" href="#process">How It Works <span>03</span></a>
+    <a class="item" href="#testimonials">Reviews <span>04</span></a>
+    <a class="item" href="/connect.html">Connect <span>↗</span></a>
+    <a class="item" href="/forms.html">Client Forms <span>↗</span></a>
+    <div class="sheet-cta"><a href="#quote" class="btn btn-red">Free Quote</a><a href="tel:5132353640" class="btn btn-glass">Call / Text</a></div>
+  </nav>
+
+  <main id="top">
+    <section class="hero" id="hero" aria-label="Introduction" style="padding:0">
+      <div class="hero-inner">
+        <div class="eyebrow">Your Personal Travel Planner · Cincinnati, OH</div>
+        <h1><span class="w">Every</span> <span class="w" style="animation-delay:.08s">Dream</span> <span class="w" style="animation-delay:.16s">Trip,</span><br><em class="w" style="animation-delay:.3s">Perfectly</em> <em class="w" style="animation-delay:.4s">Planned</em></h1>
+        <div class="hero-row">
+          <p>From Walt Disney World to European river cruises — Crystal handles every detail so you can focus on making memories.</p>
+          <div class="hero-actions">
+            <a href="#quote" class="btn btn-red">Start Planning My Trip</a>
+            <a href="#services" class="btn btn-glass">See What I Book</a>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">Scroll</div>
+      <div class="stories"><div class="wrap" id="stories"></div></div>
+    </section>
+
+    <div class="promise">
+      <div class="wrap rv">
+        <div class="cell"><strong>Pay me nothing!</strong><span>I'm paid by the travel suppliers, not you.</span></div>
+        <div class="cell"><div class="num"><span data-count="304">304</span><em>+</em></div><div class="lbl">Trips booked</div></div>
+        <div class="cell"><div class="num">24<em>h</em></div><div class="lbl">Reply time</div></div>
+        <div class="cell"><div class="num">100<em>%</em></div><div class="lbl">Personalized</div></div>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="wrap about-grid">
+        <div class="rv">
+          <div class="stack" id="stack" aria-label="Photos of Crystal travelling — tap to shuffle">
+            <div class="badge"><img data-photo="branding.mvpLogoWordmark" alt="MVP Certified Agent" width="110" height="44"></div>
+          </div>
+          <div class="stack-hint">Tap or swipe to shuffle</div>
+        </div>
+        <div class="about-text rv">
+          <div class="eyebrow">About Crystal</div>
+          <h2 class="h2">Your Vacation, <em>Handled</em></h2>
+          <p class="lede" style="margin-top:24px;color:var(--black)">Forget the 47 browser tabs. Tell me what you're dreaming of and I'll take it from there.</p>
+          <p class="body">Comparing options, tracking promotions, coordinating the details most people don't think about until they're already at the airport. I do this every day, so I move faster, catch more, and ask the right questions before you even know to ask them.</p>
+          <p class="body">I've also been every kind of traveler. Romantic getaways. Toddlers who crash at 2pm. Grandparents who need a slower pace. Multigenerational trips where everyone wants something different. Been there, done that. I've got you covered.</p>
+          <div class="callout"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></div><p>And if something comes up? You have someone to call.</p></div>
+          <div style="margin-top:30px"><a href="/connect.html#newsletter" class="btn btn-dark">Subscribe to My Newsletter</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="on-dark">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div><div class="eyebrow">What I Book</div><h2 class="h2">I Book <em>Everything</em></h2></div>
+          <p class="body">If you can dream it, I can plan it. No trip is too big, too small, or too exotic.</p>
+        </div>
+        <div class="bento">
+          <a class="tile rv" href="#quote" data-trip="Walt Disney World"><img data-photo="destinations.disney" alt="" loading="lazy"><span class="tag">Theme Parks</span><span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><h3>Disney &amp; Universal</h3><p>Walt Disney World, Disneyland, Universal Orlando, and beyond. I know every park, resort, and dining reservation trick to make your trip flawless.</p></a>
+          <a class="tile rv" href="#quote" data-trip="Caribbean Cruise"><img data-photo="destinations.caribbean" alt="" loading="lazy"><span class="tag">At Sea</span><span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><h3>Cruise Vacations</h3><p>Disney Cruise Line, Royal Caribbean, Norwegian, Celebrity, and more. From the Caribbean to Alaska, I'll find the perfect sailing for your family.</p></a>
+          <a class="tile rv" href="#quote" data-trip="All-Inclusive Resort"><img data-photo="destinations.mexico" alt="" loading="lazy"><span class="tag">Resorts</span><span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><h3>All-Inclusive Resorts</h3><p>Sandals, Beaches, Moon Palace, and hundreds more. I'll find the perfect resort that matches your style, budget, and vibe.</p></a>
+          <a class="tile rv" href="#quote" data-trip="Honeymoon / Romance"><img data-photo="heroSlides.3" alt="" loading="lazy"><span class="tag">Romance</span><span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><h3>Honeymoons &amp; Romance</h3><p>Maldives overwater bungalows, Bora Bora villas, Italian coastlines. Your love story deserves an unforgettable backdrop.</p></a>
+          <a class="tile rv" href="#quote" data-trip="Family Vacation"><img data-photo="destinations.maldives" alt="" loading="lazy"><span class="tag">All Ages</span><span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><h3>Family Vacations</h3><p>From toddler-friendly beach resorts to adventures teens will love. I create trips where every member of the family makes memories.</p></a>
+          <a class="tile rv" href="#quote" data-trip="International Travel"><img data-photo="destinations.europe" alt="" loading="lazy"><span class="tag">Worldwide</span><span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><h3>International Travel</h3><p>Europe, Asia, Africa, South America — custom itineraries, guided tours, boutique hotels, and flights all handled from start to finish.</p></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process">
+      <div class="wrap">
+        <div class="proc-head rv">
+          <div class="eyebrow">How It Works</div>
+          <h2 class="h2">Simple. Stress-Free. <em>Magical.</em></h2>
+          <p class="body">From first conversation to boarding your flight — I handle every detail so you can just look forward to your trip.</p>
+        </div>
+        <div class="timeline" id="timeline">
+          <div class="track"><i id="track"></i></div>
+          <div class="tl"><div class="dot">01</div><div><h3>Tell Me Your Dream</h3><p>Fill out a quick quote form or reach out directly. Share your dates, budget, travel style, and any ideas you have — no idea is too big.</p></div></div>
+          <div class="tl"><div class="dot">02</div><div><h3>I Research Everything</h3><p>I dive into options across resorts, cruise lines, tour operators, and airlines to build you a personalized proposal with pricing.</p></div></div>
+          <div class="tl"><div class="dot">03</div><div><h3>We Finalize Your Trip</h3><p>We review options together, adjust anything you'd like, and lock in your booking — I handle all the confirmations and paperwork.</p></div></div>
+          <div class="tl"><div class="dot">04</div><div><h3>You Just Pack &amp; Go</h3><p>I send a full travel document guide, stay on-call during your trip, and follow up when you return. You relax — I'm your backup.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESTINATIONS -->
+    <section id="destinations">
+      <div class="wrap sec-head rv">
+        <div><div class="eyebrow">Popular Destinations</div><h2 class="h2">Where Will <em>You</em> Go?</h2></div>
+        <div class="rail-ctrl"><button id="rPrev" aria-label="Previous destination"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><button id="rNext" aria-label="Next destination"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+      </div>
+      <div class="rail" id="rail">
+        <article class="slot"><img data-photo="destinations.disney" alt="Walt Disney World" loading="lazy"><span class="idx">01</span><div class="cap"><h3>Walt Disney World</h3><span>Orlando, Florida · Theme Parks</span></div></article>
+        <article class="slot"><img data-photo="destinations.caribbean" alt="Caribbean Islands" loading="lazy"><span class="idx">02</span><div class="cap"><h3>Caribbean Islands</h3><span>Cruise &amp; All-Inclusive</span></div></article>
+        <article class="slot"><img data-photo="destinations.maldives" alt="Aulani" loading="lazy"><span class="idx">03</span><div class="cap"><h3>Aulani</h3><span>Hawai'i · Disney Resort</span></div></article>
+        <article class="slot"><img data-photo="destinations.europe" alt="Europe" loading="lazy"><span class="idx">04</span><div class="cap"><h3>Europe</h3><span>River Cruises &amp; Custom Tours</span></div></article>
+        <article class="slot"><img data-photo="destinations.mexico" alt="Mexico" loading="lazy"><span class="idx">05</span><div class="cap"><h3>Mexico</h3><span>All-Inclusive · Family &amp; Adults-Only</span></div></article>
+      </div>
+      <div class="wrap"><div class="rail-bar"><i id="railBar"></i></div></div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+      <div class="wrap">
+        <div class="rv"><div class="eyebrow">Client Love</div><h2 class="h2"><span data-count="304">304</span>+ Trips <em>Booked</em></h2></div>
+        <div class="t-grid">
+          <figure class="t-card clamp rv"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>We requested what we thought was a challenge for Crystal to build an adults-only vacation around: a smaller property focusing on nature, wellness, and great food/beverage, but also all inclusive. She not only delivered, but it far exceeded our expectations! Crystal found us a place that was intimate, downright tranquil and one of the most hospitable places we've ever visited. It was truly a "vacation" in every sense of the word, and we can't wait to "challenge" Crystal again for another unforgettable experience in the future! Thank you, Crystal!</blockquote><button class="t-more">Read more</button><footer>Couple's Trip · All-Inclusive</footer></figure>
+          <figure class="t-card clamp rv"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>I am so grateful that Crystal planned my trip to Disney. The reservations and tickets worked out perfectly and were exactly what we wanted. When our flight home was unexpectedly canceled, she quickly answered my questions, gave me options for an additional night of lodging, and took care of booking it, so I was able to keep having fun instead of stressing about the situation. It was extremely helpful to have someone to reach out to in a situation like that. Thank you, Crystal!</blockquote><button class="t-more">Read more</button><footer>Family · Walt Disney World</footer></figure>
+          <figure class="t-card clamp rv"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>I love cruising because it's the perfect mix of adventure and total relaxation. Waking up in a new place, endless ocean views, no schedules to chase, amazing food, great entertainment, and nonstop laughter with the people I love. Everything is taken care of, so the only thing to do is make memories. It's one of the few times life truly feels easy—and so much fun.</blockquote><button class="t-more">Read more</button><footer>Family · Alaskan Cruise</footer></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section id="quote">
+      <div class="bgimg" id="quoteBg"></div>
+      <div class="wrap">
+        <div class="rv">
+          <div class="eyebrow" style="color:var(--red-soft)">Free Quote</div>
+          <h2 class="h2">Let's Plan Your <em>Perfect Trip</em></h2>
+          <p class="body">Fill out the form and I'll be in touch within 24 hours with ideas, options, and pricing — completely tailored to you.</p>
+          <div class="chips">
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Pay me nothing!</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Reply within 24 hours</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Fully personalized</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>On-call before, during &amp; after</span>
+          </div>
+        </div>
+        <div class="glass rv">
+          <h3>Start Planning <em>Today</em></h3>
+          <p>Takes about two minutes. No obligation.</p>
+          <form id="quoteForm" novalidate>
+            <div class="row">
+              <div class="fl"><input id="fname" name="fname" placeholder=" " autocomplete="given-name" required><label for="fname">First Name</label></div>
+              <div class="fl"><input id="lname" name="lname" placeholder=" " autocomplete="family-name" required><label for="lname">Last Name</label></div>
+            </div>
+            <div class="row">
+              <div class="fl"><input id="email" name="email" type="email" placeholder=" " autocomplete="email" required><label for="email">Email Address</label></div>
+              <div class="fl"><input id="phone" name="phone" type="tel" placeholder=" " autocomplete="tel"><label for="phone">Phone Number</label></div>
+            </div>
+            <div class="row">
+              <div class="fl fixed"><select id="triptype" name="triptype" required><option value="">Select a trip type…</option><option>Walt Disney World</option><option>Disneyland</option><option>Universal Studios</option><option>Disney Cruise Line</option><option>Caribbean Cruise</option><option>All-Inclusive Resort</option><option>Honeymoon / Romance</option><option>International Travel</option><option>Family Vacation</option><option>Group Travel</option><option>Other</option></select><label for="triptype">Trip Type</label></div>
+              <div class="fl fixed"><select id="travelers" name="travelers"><option>1</option><option>2</option><option selected>3–4</option><option>5–6</option><option>7–10</option><option>11+ (Group)</option></select><label for="travelers">Number of Travelers</label></div>
+            </div>
+            <div class="row">
+              <div class="fl fixed"><input id="depart" name="depart" type="month"><label for="depart">Approximate Departure</label></div>
+              <div class="fl fixed"><select id="budget" name="budget"><option>Not sure yet</option><option>Under $1,500</option><option>$1,500–$3,000</option><option>$3,000–$6,000</option><option>$6,000–$10,000</option><option>$10,000+</option></select><label for="budget">Rough Budget</label></div>
+            </div>
+            <div class="fl"><textarea id="notes" name="notes" placeholder=" "></textarea><label for="notes">Anything else I should know?</label></div>
+            <button type="submit" class="btn btn-red submit">Send My Quote Request</button>
+            <p class="note">🔒 Your info stays private and is never shared or sold.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a href="#top" class="logo"><img data-photo="branding.mvpLogoCircle" alt="" width="38" height="38"><span><span class="logo-name">Crystal Miller</span><span class="logo-sub">Magical Vacation Planner</span></span></a>
+          <p>Independent travel consultant with Magical Vacation Planner. Based in Cincinnati, Ohio — booking dream trips for clients everywhere.</p>
+        </div>
+        <div><h4>Services</h4><ul><li><a href="#services">Disney Vacations</a></li><li><a href="#services">Cruise Packages</a></li><li><a href="#services">All-Inclusive Resorts</a></li><li><a href="#services">Honeymoons</a></li><li><a href="#services">International Travel</a></li></ul></div>
+        <div><h4>Quick Links</h4><ul><li><a href="#about">About Crystal</a></li><li><a href="#process">How It Works</a></li><li><a href="#testimonials">Client Reviews</a></li><li><a href="/connect.html">Connect</a></li><li><a href="/forms.html">Client Forms</a></li></ul></div>
+        <div><h4>Contact</h4><ul><li><a href="mailto:crystal.m@magicalvacationplanner.com">Email Crystal</a></li><li><a href="tel:5132353640">Call / Text</a></li><li><a href="#top">Cincinnati, Ohio</a></li><li><a href="https://www.magicalvacationplanner.com" target="_blank" rel="noopener">MVP Website ↗</a></li></ul></div>
+      </div>
+      <div class="foot-bottom">
+        <div>© 2026 Crystal Miller · Independent Agent with <span>Magical Vacation Planner</span> · All rights reserved.</div>
+        <div class="socials">
+          <a href="https://www.facebook.com/travelwithcrystalsmagicalvacations" aria-label="Facebook" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2c-.3 0-1.3-.2-2.5-.2C12 2 10.6 3.4 10.6 6v2H8v3.2h2.6V22H14V11.2h2.7L17 8z"/></svg></a>
+          <a href="https://www.instagram.com/crystalmvp/" aria-label="Instagram" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (() => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const get = p => p.split('.').reduce((o, k) => (o ? o[k] : undefined), PHOTOS);
+    const cld = (url, w) => {
+      if (!url) return url; const m = url.match(/w_(\d+)/); if (!m) return url;
+      const ow = +m[1]; let out = url.replace(/w_\d+/, 'w_' + w);
+      return out.replace(/h_(\d+)/, (_, h) => 'h_' + Math.round(h * w / ow));
+    };
+    const W = Math.min(1920, Math.ceil(innerWidth * Math.min(devicePixelRatio || 1, 2) / 100) * 100);
+    document.querySelectorAll('[data-photo]').forEach(img => { const u = get(img.dataset.photo); if (u) img.src = /w_1(440|920)/.test(u) ? cld(u, Math.min(1200, W)) : u; });
+
+    /* NAV */
+    const nav = document.getElementById('nav'), hero = document.getElementById('hero');
+    const onScroll = () => nav.classList.toggle('solid', scrollY > hero.offsetHeight - 90);
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    const burger = document.getElementById('burger');
+    const setMenu = o => { document.body.classList.toggle('menu-open', o); burger.setAttribute('aria-expanded', o); };
+    burger.onclick = () => setMenu(!document.body.classList.contains('menu-open'));
+    document.querySelectorAll('#sheet a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
+
+    /* HERO — story-style slideshow */
+    const labels = ['Magic Kingdom', 'Volcano Bay', 'All-Inclusive Resorts', 'Tropical Getaways', 'Animal Kingdom'];
+    const stories = document.getElementById('stories');
+    const bgs = PHOTOS.heroSlides.map((u, i) => {
+      const d = document.createElement('div'); d.className = 'bg' + (i ? '' : ' on');
+      d.style.backgroundImage = `url('${cld(u, Math.max(1000, W))}')`; hero.insertBefore(d, hero.firstChild);
+      const b = document.createElement('button'); b.className = 'story' + (i ? '' : ' on'); b.innerHTML = `<i></i>${labels[i]}`; b.setAttribute('aria-label', 'Show ' + labels[i]);
+      b.onclick = () => { go(i); t0 = performance.now(); }; stories.append(b);
+      return d;
+    });
+    const sb = [...stories.children]; let cur = 0, t0 = performance.now(); const DUR = 6500;
+    function go(n) {
+      bgs[cur].classList.remove('on'); cur = (n + bgs.length) % bgs.length;
+      void bgs[cur].offsetWidth; bgs[cur].classList.add('on');
+      sb.forEach((b, i) => { b.classList.toggle('on', i === cur); b.classList.toggle('done', i < cur); b.firstChild.style.width = i < cur ? '100%' : '0'; });
+    }
+    if (!reduce) (function tick(now) {
+      const p = Math.min((now - t0) / DUR, 1); sb[cur].firstChild.style.width = p * 100 + '%';
+      if (p >= 1 && !document.hidden) { go(cur + 1); t0 = now; }
+      requestAnimationFrame(tick);
+    })(t0);
+
+    /* ABOUT — shuffle stack */
+    const stack = document.getElementById('stack');
+    const src = (PHOTOS.aboutCarousel && PHOTOS.aboutCarousel.length) ? PHOTOS.aboutCarousel : [PHOTOS.destinations.headshot];
+    let cards = src.map((u, i) => { const c = document.createElement('div'); c.className = 'card'; c.dataset.pos = i; c.innerHTML = `<img src="${cld(u, Math.min(1000, W))}" alt="Crystal travelling with family and friends" loading="lazy">`; stack.insertBefore(c, stack.firstChild); return c; });
+    function shuffle(dir = 1) {
+      const top = cards[0]; top.classList.add('fly');
+      setTimeout(() => { cards.push(cards.shift()); top.classList.remove('fly'); cards.forEach((c, i) => c.dataset.pos = Math.min(i, 4)); }, 380);
+    }
+    stack.addEventListener('click', e => { if (!e.target.closest('.badge')) shuffle(); });
+    let sx = 0; stack.addEventListener('touchstart', e => sx = e.changedTouches[0].clientX, { passive: true });
+    stack.addEventListener('touchend', e => { if (Math.abs(e.changedTouches[0].clientX - sx) > 30) shuffle(); }, { passive: true });
+    let autoStack = !reduce && setInterval(() => { if (!document.hidden) shuffle(); }, 4800);
+    stack.addEventListener('pointerenter', () => { clearInterval(autoStack); });
+
+    /* Services: prefill trip */
+    document.querySelectorAll('[data-trip]').forEach(a => a.addEventListener('click', () => { document.getElementById('triptype').value = a.dataset.trip; }));
+
+    /* PROCESS — line fills with scroll */
+    const tl = document.getElementById('timeline'), track = document.getElementById('track'), steps = [...tl.querySelectorAll('.tl')];
+    const mq = matchMedia('(max-width: 860px)');
+    function proc() {
+      const r = tl.getBoundingClientRect(), vh = innerHeight;
+      const p = Math.max(0, Math.min(1, (vh * .75 - r.top) / (r.height)));
+      if (mq.matches) { track.style.setProperty('--p', p * 100 + '%'); track.style.height = p * 100 + '%'; } else { track.style.width = p * 100 + '%'; track.style.height = ''; }
+      steps.forEach((s, i) => s.classList.toggle('lit', p >= (mq.matches ? i / steps.length + .05 : i / (steps.length - 1) - .02)));
+    }
+    addEventListener('scroll', proc, { passive: true }); addEventListener('resize', proc); proc();
+
+    /* DESTINATIONS rail */
+    const rail = document.getElementById('rail'), rbar = document.getElementById('railBar');
+    const step = () => rail.querySelector('.slot').offsetWidth + 18;
+    document.getElementById('rPrev').onclick = () => rail.scrollBy({ left: -step(), behavior: 'smooth' });
+    document.getElementById('rNext').onclick = () => rail.scrollBy({ left: step(), behavior: 'smooth' });
+    const rupd = () => { const max = rail.scrollWidth - rail.clientWidth; const vis = rail.clientWidth / rail.scrollWidth; rbar.style.width = vis * 100 + '%'; rbar.style.transform = `translateX(${max ? (rail.scrollLeft / max) * (1 / vis - 1) * 100 : 0}%)`; };
+    rail.addEventListener('scroll', rupd, { passive: true }); addEventListener('resize', rupd); rupd();
+
+    /* Testimonials read more */
+    document.querySelectorAll('.t-card').forEach(c => {
+      const b = c.querySelector('.t-more'), q = c.querySelector('blockquote');
+      requestAnimationFrame(() => { if (q.scrollHeight <= q.clientHeight + 2) b.remove(); });
+      b.onclick = () => { const open = c.classList.toggle('clamp'); b.textContent = open ? 'Read more' : 'Show less'; };
+    });
+
+    /* Quote background */
+    document.getElementById('quoteBg').style.backgroundImage = `url('${cld(PHOTOS.heroSlides[3], 800)}')`;
+
+    /* REVEALS + COUNTS */
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+    document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+    const cio = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; cio.unobserve(e.target); if (reduce) return;
+      const el = e.target, to = +el.dataset.count, s = performance.now();
+      (function f(n) { const p = Math.min((n - s) / 1400, 1); el.textContent = Math.floor(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(s);
+    }), { threshold: .6 });
+    document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+
+    /* FORM — mockup only */
+    document.getElementById('quoteForm').addEventListener('submit', e => {
+      e.preventDefault(); const f = e.target; if (!f.checkValidity()) { f.reportValidity(); return; }
+      const data = { "First Name": f.fname.value, "Last Name": f.lname.value, "Email": f.email.value, "Phone Number": f.phone.value, "Trip Type": f.triptype.value, "Number of Travelers": f.travelers.value, "Approximate Departure": f.depart.value, "Rough Budget": f.budget.value, "Anything else I should know?": f.notes.value };
+      console.info('[mockup] would POST to SheetDB:', data);
+      const b = f.querySelector('.submit'); b.textContent = '✓ Mockup — request not actually sent'; b.style.background = '#1a7a3c';
+    });
+  })();
+  </script>
+</body>
+</html>
